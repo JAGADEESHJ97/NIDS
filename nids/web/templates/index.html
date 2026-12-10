@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIDS Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot" id="live-dot"></span> NIDS Monitor</div>
+  <div class="meta" id="meta">connecting…</div>
+</header>
+
+<main>
+  <section class="cards">
+    <div class="card"><div class="k">Packets analysed</div><div class="v" id="c-packets">0</div></div>
+    <div class="card"><div class="k">Flows classified</div><div class="v" id="c-flows">0</div></div>
+    <div class="card threat"><div class="k">Threats detected</div><div class="v" id="c-threats">0</div></div>
+    <div class="card"><div class="k">Suspicious (low conf.)</div><div class="v" id="c-susp">0</div></div>
+    <div class="card"><div class="k">Uptime</div><div class="v" id="c-uptime">0s</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="panel wide">
+      <h2>Live traffic <small>packets / s · threats / s</small></h2>
+      <div class="chart"><canvas id="traffic"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>Attack types</h2>
+      <div class="chart"><canvas id="breakdown"></canvas></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Alert feed <small id="alert-count"></small></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Last seen</th><th>Severity</th><th>Attack</th><th>Source</th><th>Target</th><th>Conf.</th><th>Flows</th></tr></thead>
+        <tbody id="alerts"><tr><td colspan="7" class="empty">No alerts yet</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>window.NIDS_CLASSES = {{ classes|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

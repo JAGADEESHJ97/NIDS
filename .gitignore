@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+models/
+reports/
+*.pcap
+*.sqlite3
+*.zip
+paper/
+.claude/
+*.joblib
