@@ -1,5 +1,7 @@
 # NIDS — Network Intrusion Detection System using Machine Learning
 
+![Python](https://img.shields.io/badge/Python-3.10%E2%80%933.12-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange) ![XGBoost](https://img.shields.io/badge/XGBoost-model-green) ![Flask](https://img.shields.io/badge/Flask-dashboard-lightgrey) ![Scapy](https://img.shields.io/badge/Scapy-packet%20capture-yellow)
+
 Real-time, flow-based intrusion detection. Packets are captured with Scapy, grouped into
 bidirectional flows, converted into CICIDS 2017-compatible features, classified by a trained
 model (Random Forest / XGBoost / SVM / KNN), and surfaced on a Flask + Chart.js dashboard.
@@ -12,6 +14,23 @@ packets ──► capture ──► flow table ──► feature extract ──�
             PCAP)        FIN/RST/       features)           bundle)       dedup, severity)  Chart.js)
                          timeouts)
 ```
+
+## Dashboard
+
+![NIDS dashboard](docs/dashboard.png)
+
+## Results (CICIDS 2017 test set)
+
+| Model | Accuracy | Macro-F1 | Detection rate | False positive rate | ROC-AUC |
+|---|---|---|---|---|---|
+| **XGBoost (selected)** | **99.93%** | **99.80%** | **99.97%** | **0.08%** | **1.000** |
+| Random Forest | 99.89% | 99.73% | 99.91% | 0.11% | 0.9999 |
+| KNN | 98.84% | 96.46% | 99.79% | 1.35% | 0.9984 |
+| SVM (RBF) | 95.05% | 87.41% | 99.66% | 5.87% | 0.9900 |
+
+Macro-F1 is the headline metric because BENIGN is about 80% of the data. The best model is picked by validation macro-F1. In replay tests the full pipeline processed about 3,400 packets/s (150 flows/s) on a laptop CPU with no dropped packets.
+
+<img src="docs/confusion_matrix_xgb.png" alt="XGBoost confusion matrix" width="480">
 
 ## Project layout
 
